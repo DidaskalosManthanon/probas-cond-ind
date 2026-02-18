@@ -1,5 +1,5 @@
 /* ──────────────────────────────────────────────────────────────
-   1. NAVIGATION DYNAMIQUE
+   1. NAVIGATION DYNAMIQUE (Mise à jour)
 ────────────────────────────────────────────────────────────── */
 async function loadSection(sectionName) {
     try {
@@ -24,8 +24,14 @@ async function loadSection(sectionName) {
             });
         });
 
-        // Initialisation des options de QCM après chargement
-        initQuizListeners();
+        // --- NOUVEAUTÉS ---
+        initQuizListeners(); // Active les clics sur les options
+        generateDynamicQuiz(); // Génère les nombres aléatoires si le conteneur existe
+        
+        // Indique à MathJax de transformer les nouveaux symboles $...$
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
 
     } catch (err) {
         console.error(err);
@@ -50,6 +56,36 @@ function initQuizListeners() {
             this.classList.add('selected');
         });
     });
+}
+
+function generateDynamicQuiz() {
+    const quizContainer = document.getElementById('quiz-dynamic-area');
+    if (!quizContainer) return;
+
+    // Génération de valeurs aléatoires réalistes
+    const pa = (Math.random() * (0.8 - 0.2) + 0.2).toFixed(1); // P(A) entre 0.2 et 0.8
+    const proba_cond = (Math.random() * (0.6 - 0.1) + 0.1).toFixed(1); // P_A(B)
+    const p_inter = (pa * proba_cond).toFixed(2); // P(A ∩ B)
+
+    quizContainer.innerHTML = `
+        <div class="question" data-answer="${proba_cond}">
+            <h4>Calculer une probabilité conditionnelle</h4>
+            <p>On donne $P(A) = ${pa}$ et $P(A \\cap B) = ${p_inter}$.<br>
+            Que vaut la probabilité de $B$ sachant $A$, notée $P_A(B)$ ?</p>
+            <div class="options">
+                <div class="option" data-value="${proba_cond}">${proba_cond}</div>
+                <div class="option" data-value="${(parseFloat(pa) + 0.1).toFixed(1)}">${(parseFloat(pa) + 0.1).toFixed(1)}</div>
+                <div class="option" data-value="${(p_inter / 2).toFixed(2)}">${(p_inter / 2).toFixed(2)}</div>
+                <div class="option" data-value="1.0">1.0</div>
+            </div>
+        </div>
+        <div id="result-dynamic" class="result-container"></div>
+    `;
+
+    // Ré-attacher les écouteurs de clics sur les nouvelles options créées
+    initQuizListeners();
+    // Demander à MathJax de traiter les nouveaux symboles injectés
+    if (window.MathJax) MathJax.typesetPromise();
 }
 
 function checkAnswers(sectionId) {
@@ -108,4 +144,17 @@ async function runPython(areaId) {
     } catch (err) {
         output.innerText = "Erreur Python :\n" + err;
     }
+}
+
+function downloadCode(areaId) {
+    const code = document.getElementById(areaId).value;
+    const blob = new Blob([code], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = areaId + '.py';
+    document.body.appendChild(a);
+    a.click();
+    window.URL.revokeObjectURL(url);
+    document.body.removeChild(a);
 }
