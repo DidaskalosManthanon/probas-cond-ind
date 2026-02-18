@@ -1,0 +1,46 @@
+<a href="#" class="back-btn">← Retour au menu</a>
+
+<div class="content-card">
+    <h2>📚 Fondamentaux des Probabilités</h2>
+    
+    <div class="definition">
+        <strong>Probabilité conditionnelle :</strong> Soit $A$ un événement de probabilité non nulle. La probabilité de $B$ sachant $A$ est :
+        <div class="formula">$$P_A(B) = \frac{P(A \cap B)}{P(A)}$$</div>
+    </div>
+
+    <h3>Indépendance</h3>
+    <p>Deux événements $A$ et $B$ sont indépendants si et seulement si :</p>
+    <div class="example">
+        <div class="formula">$$P(A \cap B) = P(A) \times P(B)$$</div>
+        Ou, si $P(A) \neq 0$, si $P_A(B) = P(B)$.
+    </div>
+</div>
+
+
+
+<div id="quiz-contenus" class="quiz-container">
+    <h3>✍️ Auto-évaluation rapide</h3>
+    
+    <div class="question" data-answer="b">
+        <h4>1. Si P(A) = 0,5 et P(A ∩ B) = 0,2. Que vaut P<sub>A</sub>(B) ?</h4>
+        <div class="options">
+            <div class="option" data-value="a">0,7</div>
+            <div class="option" data-value="b">0,4</div>
+            <div class="option" data-value="c">0,1</div>
+            <div class="option" data-value="d">0,25</div>
+        </div>
+    </div>
+
+    <div class="question" data-answer="c">
+        <h4>2. A et B sont indépendants. P(A)=0,3 et P(B)=0,2. P(A ∩ B) = ?</h4>
+        <div class="options">
+            <div class="option" data-value="a">0,5</div>
+            <div class="option" data-value="b">0,1</div>
+            <div class="option" data-value="c">0,06</div>
+            <div class="option" data-value="d">0,6</div>
+        </div>
+    </div>
+
+    <button class="run-btn" onclick="checkAnswers('contenus')">Vérifier mes réponses</button>
+    <div id="result-contenus" class="result-container"></div>
+</div>

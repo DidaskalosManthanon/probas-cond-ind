@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probabilités Conditionnelles - 1ère Spé Maths</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Probabilités Conditionnelles</h1>
+            <p class="subtitle">Indépendance et Arbres Pondérés - Programme de Première</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="home" class="section active">
+            <div class="nav-grid">
+                <div class="nav-card" onclick="loadSection('contenus')">
+                    <h3>📊 Contenus</h3>
+                    <p>Probabilités conditionnelles, indépendance et formules de base.</p>
+                </div>
+                <div class="nav-card" onclick="loadSection('capacites')">
+                    <h3>🎯 Capacités</h3>
+                    <p>Construire des arbres, des tableaux croisés et calculer des probabilités totales.</p>
+                </div>
+                <div class="nav-card" onclick="loadSection('algorithmes')">
+                    <h3>🐍 Python</h3>
+                    <p>Méthode de Monte-Carlo : Estimation de π et aires sous la parabole.</p>
+                </div>
+            </div>
+
+            <hr style="margin: 3rem 0; border: 0; border-top: 1px solid var(--border);">
+
+            <h2 style="text-align: center; margin-bottom: 2rem;">Accompagnement & Ressources</h2>
+            <div class="nav-grid">
+                <div class="nav-card accent" style="border: 2px solid var(--accent);">
+                    <h3>🎓 Élèves</h3>
+                    <p>Besoin d'aide pour un DM ou un contrôle ?</p>
+                    <a href="https://calendly.com/didaskalosmanthanon/30min" target="_blank" class="run-btn" style="text-decoration:none; display:inline-block; margin-top:10px;">Séance offerte (30 min)</a>
+                </div>
+                <div class="nav-card accent" style="border: 2px solid var(--primary);">
+                    <h3>👨‍🏫 Enseignants</h3>
+                    <p>Collaboration ou formation sur l'outil.</p>
+                    <a href="https://calendly.com/didaskalosmanthanon/appel-pro-formation-ou-collaboration-45-min" target="_blank" class="run-btn" style="text-decoration:none; display:inline-block; margin-top:10px;">Appel Pro (45 min)</a>
+                </div>
+                <div class="nav-card accent" style="border: 2px solid var(--success);">
+                    <h3>👪 Parents</h3>
+                    <p>Présentation de l'outil et suivi personnalisé.</p>
+                    <a href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank" class="run-btn" style="text-decoration:none; display:inline-block; margin-top:10px;">Point Info (15 min)</a>
+                </div>
+            </div>
+            
+            <div class="content-card" style="margin-top: 2rem; text-align: center;">
+                <h3>📩 Restez informé</h3>
+                <p>Recevez les nouvelles applications et les fiches de révision.</p>
+                <a href="https://forms.gle/JEVVRr9GfTMru5mM8" target="_blank" class="dl-btn" style="text-decoration:none; display:inline-block; padding: 10px 20px;">S'inscrire à la liste de diffusion</a>
+            </div>
+        </div>
+
+        <div id="dynamic-content"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

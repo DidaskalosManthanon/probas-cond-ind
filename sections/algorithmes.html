@@ -1,0 +1,35 @@
+<a href="#" class="back-btn">← Retour au menu</a>
+
+<div class="content-card">
+    <h2>🐍 Algorithme : Méthode de Monte-Carlo</h2>
+    <p>Cette méthode permet d'estimer une aire (et donc π) en utilisant le hasard.</p>
+
+    <div class="code-container">
+        <div class="code-header">
+            <span class="code-title">estimation_pi.py</span>
+            <div class="header-btns">
+                <button class="run-btn" onclick="runPython('code-pi')">▶ Exécuter</button>
+            </div>
+        </div>
+        <textarea id="code-pi" class="code-editor">
+import random
+
+def estimer_pi(n):
+    cible = 0
+    for i in range(n):
+        # Tirage de coordonnées x et y entre 0 et 1
+        x = random.random()
+        y = random.random()
+        
+        # Le point est-il dans le quart de cercle de rayon 1 ?
+        if x**2 + y**2 <= 1:
+            cible += 1
+            
+    return 4 * (cible / n)
+
+# Test avec 5000 simulations
+print(f"Estimation de π avec 5000 points : {estimer_pi(5000)}")
+        </textarea>
+        <div id="out-code-pi" class="code-output">⏳ En attente d'exécution...</div>
+    </div>
+</div>
